@@ -8,17 +8,13 @@ const NOMBRE_NEGOCIO = "Sala de Escape";// NOMBRE_NEGOCIO - String
 
 // Datos de la solicitud de reserva actual
 let nombreCliente = "Marlene Gonzalez"; // nombreCliente - String
-
-
-
-
-let servicioSeleccionado = "sala de zombies + 5 personas";// servicioSeleccionado - String
 let cantidadPersonas = 5;// cantidadPersonas - Number
+let servicioSeleccionado = ("sala de zombies " + cantidadPersonas + " personas");// servicioSeleccionado - String
 let precioBaseServicio = 32000;// precioBaseServicio - Number
-let cuposDisponiblesDia = 7;
-// cuposDisponiblesDia - Number
+let cuposDisponiblesDia = 0; // cuposDisponiblesDia - Number
 let agendaAbierta = true;// agendaAbierta - Boolean
-let esClienteVIP = false;// esClienteVIP - Boolean
+let esClienteVIP = true;// esClienteVIP - Boolean
+let precioTotal = precioBaseServicio * cantidadPersonas;
 
 console.log(`====================================================`);
 console.log(`BIENVENIDO A ${NOMBRE_NEGOCIO.toUpperCase()}`);
@@ -59,8 +55,9 @@ if (reservaAutorizada === true) {
 
 
     // Cálculos matemáticos
-    const montoDescuento = precioBaseServicio * porcentajeDescuento;
-    const precioConDescuento = precioBaseServicio - montoDescuento;
+    const precioTotal = precioBaseServicio * cantidadPersonas;
+    const montoDescuento = precioTotal * porcentajeDescuento;
+    const precioConDescuento = precioTotal - montoDescuento;
     const precioFinalTotal = precioConDescuento;
 
      // Muestra de resultados procesados con Template Literals
